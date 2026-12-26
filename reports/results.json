@@ -1,0 +1,616 @@
+{
+  "generated_at_utc": "2026-12-26T12:56:42+00:00",
+  "experiment": "candidate reranking on top-level Lichess broadcasts",
+  "filters": {
+    "min_rating_both": 2400,
+    "min_ply": 8
+  },
+  "engine": {
+    "tag": "sf19_mpv8_n60k",
+    "multipv": 8,
+    "source": "Stockfish sf_19 - stockfish-windows-x86-64-universal.zip",
+    "mean_ms_per_position": 34.46802531052261
+  },
+  "data_summary": {
+    "positions_total": 21335,
+    "train_positions": 13439,
+    "test_positions": 7896,
+    "train_covered": 12662,
+    "test_covered": 7471,
+    "train_coverage": 0.9421831981546246,
+    "test_coverage": 0.9461752786220872,
+    "train_candidates": 97845,
+    "test_candidates": 57600,
+    "events": [
+      {
+        "id": "1TRgailV",
+        "name": "Chessfestival Groningen 2026 | Open A",
+        "tier": 4,
+        "fide_tc": "standard",
+        "split": "train",
+        "base_s": 5400,
+        "increment_s": 30
+      },
+      {
+        "id": "xtyLETc4",
+        "name": "Tata Steel India Rapid & Blitz 2026 | Rapid Men",
+        "tier": 5,
+        "fide_tc": "rapid",
+        "split": "train",
+        "base_s": 900,
+        "increment_s": 10
+      },
+      {
+        "id": "Tpp32mlK",
+        "name": "Tata Steel India Rapid & Blitz 2026 | Blitz Men",
+        "tier": 5,
+        "fide_tc": "blitz",
+        "split": "train",
+        "base_s": 180,
+        "increment_s": 2
+      },
+      {
+        "id": "41LetKY0",
+        "name": "Chennai Grand Masters 2026",
+        "tier": 5,
+        "fide_tc": "standard",
+        "split": "test",
+        "base_s": 5400,
+        "increment_s": 30
+      },
+      {
+        "id": "90FkeaX7",
+        "name": "Vugar Gashimov Memorial 2026 | Blitz",
+        "tier": 4,
+        "fide_tc": "blitz",
+        "split": "test",
+        "base_s": 180,
+        "increment_s": 2
+      },
+      {
+        "id": "wUgQa6Qd",
+        "name": "FIDE World Rapid & Blitz Championships 2026 | Rapid | Open | Boards 1-30",
+        "tier": 5,
+        "fide_tc": "rapid",
+        "split": "test",
+        "base_s": 900,
+        "increment_s": 10
+      }
+    ]
+  },
+  "parse_summary": [
+    {
+      "event_id": "1TRgailV",
+      "name": "Chessfestival Groningen 2026 | Open A",
+      "split": "train",
+      "fide_tc": "standard",
+      "games": 495,
+      "moves": 45231,
+      "moves_clock_valid_pct": 97.9,
+      "top_moves": 1434,
+      "top_moves_clock_valid_pct": 98.0,
+      "invalid_reasons": {
+        "post_clock_exceeds_start": 869,
+        "missing_post_clock": 71
+      }
+    },
+    {
+      "event_id": "xtyLETc4",
+      "name": "Tata Steel India Rapid & Blitz 2026 | Rapid Men",
+      "split": "train",
+      "fide_tc": "rapid",
+      "games": 45,
+      "moves": 4333,
+      "moves_clock_valid_pct": 98.1,
+      "top_moves": 4333,
+      "top_moves_clock_valid_pct": 98.1,
+      "invalid_reasons": {
+        "post_clock_exceeds_start": 81
+      }
+    },
+    {
+      "event_id": "Tpp32mlK",
+      "name": "Tata Steel India Rapid & Blitz 2026 | Blitz Men",
+      "split": "train",
+      "fide_tc": "blitz",
+      "games": 90,
+      "moves": 8740,
+      "moves_clock_valid_pct": 97.9,
+      "top_moves": 8740,
+      "top_moves_clock_valid_pct": 97.9,
+      "invalid_reasons": {
+        "post_clock_exceeds_start": 182,
+        "missing_post_clock": 2
+      }
+    },
+    {
+      "event_id": "41LetKY0",
+      "name": "Chennai Grand Masters 2026",
+      "split": "test",
+      "fide_tc": "standard",
+      "games": 28,
+      "moves": 2706,
+      "moves_clock_valid_pct": 98.2,
+      "top_moves": 2706,
+      "top_moves_clock_valid_pct": 98.2,
+      "invalid_reasons": {
+        "post_clock_exceeds_start": 49,
+        "missing_post_clock": 1
+      }
+    },
+    {
+      "event_id": "90FkeaX7",
+      "name": "Vugar Gashimov Memorial 2026 | Blitz",
+      "split": "test",
+      "fide_tc": "blitz",
+      "games": 30,
+      "moves": 2781,
+      "moves_clock_valid_pct": 97.8,
+      "top_moves": 2781,
+      "top_moves_clock_valid_pct": 97.8,
+      "invalid_reasons": {
+        "post_clock_exceeds_start": 55,
+        "missing_post_clock": 5
+      }
+    },
+    {
+      "event_id": "wUgQa6Qd",
+      "name": "FIDE World Rapid & Blitz Championships 2026 | Rapid | Open | Boards 1-30",
+      "split": "test",
+      "fide_tc": "rapid",
+      "games": 30,
+      "moves": 3038,
+      "moves_clock_valid_pct": 98.2,
+      "top_moves": 3038,
+      "top_moves_clock_valid_pct": 98.2,
+      "invalid_reasons": {
+        "post_clock_exceeds_start": 54
+      }
+    }
+  ],
+  "model_metrics": [
+    {
+      "model": "engine_top",
+      "train_top1_all": 0.5022695141007515,
+      "train_top1_covered": 0.5330911388406255,
+      "test_top1_all": 0.5197568389057751,
+      "test_top1_covered": 0.5493240530049525,
+      "test_wins_vs_engine_top": 0,
+      "test_losses_vs_engine_top": 0,
+      "test_net_gain_positions": 0,
+      "mcnemar_exact_p": 1.0,
+      "test_mean_p_actual_covered": null
+    },
+    {
+      "model": "logreg_engine_only",
+      "train_top1_all": 0.503385668576531,
+      "train_top1_covered": 0.5342757858158269,
+      "test_top1_all": 0.5189969604863222,
+      "test_top1_covered": 0.5485209476643019,
+      "test_wins_vs_engine_top": 32,
+      "test_losses_vs_engine_top": 38,
+      "test_net_gain_positions": -6,
+      "mcnemar_exact_p": 0.5504125118224712,
+      "test_mean_p_actual_covered": 0.560727384191739
+    },
+    {
+      "model": "logreg_full",
+      "train_top1_all": 0.5039809509636134,
+      "train_top1_covered": 0.5349075975359343,
+      "test_top1_all": 0.5193768996960486,
+      "test_top1_covered": 0.5489225003346272,
+      "test_wins_vs_engine_top": 36,
+      "test_losses_vs_engine_top": 39,
+      "test_net_gain_positions": -3,
+      "mcnemar_exact_p": 0.8175538505509841,
+      "test_mean_p_actual_covered": 0.5683574950018637
+    },
+    {
+      "model": "hgb_engine_only",
+      "train_top1_all": 0.5125381352779225,
+      "train_top1_covered": 0.5439898910124783,
+      "test_top1_all": 0.5208966565349544,
+      "test_top1_covered": 0.5505287110159283,
+      "test_wins_vs_engine_top": 55,
+      "test_losses_vs_engine_top": 46,
+      "test_net_gain_positions": 9,
+      "mcnemar_exact_p": 0.426160015466994,
+      "test_mean_p_actual_covered": 0.5675137257685003
+    },
+    {
+      "model": "hgb_full",
+      "train_top1_all": 0.515440136914949,
+      "train_top1_covered": 0.5470699731480019,
+      "test_top1_all": 0.522289766970618,
+      "test_top1_covered": 0.5520010708071209,
+      "test_wins_vs_engine_top": 66,
+      "test_losses_vs_engine_top": 46,
+      "test_net_gain_positions": 20,
+      "mcnemar_exact_p": 0.07212638623517537,
+      "test_mean_p_actual_covered": 0.5719179603814745
+    },
+    {
+      "model": "conditional_logit_full",
+      "train_top1_all": 0.5051715157377781,
+      "train_top1_covered": 0.5361712209761491,
+      "test_top1_all": 0.5146909827760892,
+      "test_top1_covered": 0.5439700174006157,
+      "test_wins_vs_engine_top": 153,
+      "test_losses_vs_engine_top": 193,
+      "test_net_gain_positions": -40,
+      "mcnemar_exact_p": 0.03587208329060155,
+      "test_mean_p_actual_covered": 0.6219511898103989
+    }
+  ],
+  "best_model": "hgb_full",
+  "display_models": [
+    "engine_top",
+    "logreg_full",
+    "hgb_full",
+    "conditional_logit_full"
+  ],
+  "breakdowns": {
+    "by_event": [
+      {
+        "bucket": "Chennai Grand Masters 2026 (standard)",
+        "event_id": "41LetKY0",
+        "n": 2504,
+        "coverage": 0.952076677316294,
+        "engine_top": 0.5535143769968051,
+        "logreg_full": 0.5535143769968051,
+        "hgb_full": 0.5571086261980831,
+        "conditional_logit_full": 0.5511182108626198
+      },
+      {
+        "bucket": "Vugar Gashimov Memorial 2026 | Blitz (blitz)",
+        "event_id": "90FkeaX7",
+        "n": 2564,
+        "coverage": 0.9403276131045242,
+        "engine_top": 0.4960998439937597,
+        "logreg_full": 0.49453978159126366,
+        "hgb_full": 0.49804992199687986,
+        "conditional_logit_full": 0.48946957878315134
+      },
+      {
+        "bucket": "FIDE World Rapid & Blitz Championships 2026 | Rapid | Open | Boards 1-30 (rapid)",
+        "event_id": "wUgQa6Qd",
+        "n": 2828,
+        "coverage": 0.9462517680339463,
+        "engine_top": 0.5113154172560113,
+        "logreg_full": 0.5116690240452617,
+        "hgb_full": 0.5134370579915134,
+        "conditional_logit_full": 0.5053041018387553
+      }
+    ],
+    "by_time_control": [
+      {
+        "bucket": "standard",
+        "n": 2504,
+        "coverage": 0.952076677316294,
+        "engine_top": 0.5535143769968051,
+        "logreg_full": 0.5535143769968051,
+        "hgb_full": 0.5571086261980831,
+        "conditional_logit_full": 0.5511182108626198
+      },
+      {
+        "bucket": "rapid",
+        "n": 2828,
+        "coverage": 0.9462517680339463,
+        "engine_top": 0.5113154172560113,
+        "logreg_full": 0.5116690240452617,
+        "hgb_full": 0.5134370579915134,
+        "conditional_logit_full": 0.5053041018387553
+      },
+      {
+        "bucket": "blitz",
+        "n": 2564,
+        "coverage": 0.9403276131045242,
+        "engine_top": 0.4960998439937597,
+        "logreg_full": 0.49453978159126366,
+        "hgb_full": 0.49804992199687986,
+        "conditional_logit_full": 0.48946957878315134
+      }
+    ],
+    "by_start_clock": [
+      {
+        "bucket": "<15s",
+        "n": 751,
+        "coverage": 0.9360852197070573,
+        "engine_top": 0.4673768308921438,
+        "logreg_full": 0.4607190412782956,
+        "hgb_full": 0.46604527296937415,
+        "conditional_logit_full": 0.459387483355526
+      },
+      {
+        "bucket": "15-60s",
+        "n": 1499,
+        "coverage": 0.9446297531687792,
+        "engine_top": 0.5270180120080054,
+        "logreg_full": 0.5263509006004002,
+        "hgb_full": 0.5323549032688459,
+        "conditional_logit_full": 0.5250166777851901
+      },
+      {
+        "bucket": "1-5m",
+        "n": 2554,
+        "coverage": 0.951840250587314,
+        "engine_top": 0.5187940485512921,
+        "logreg_full": 0.5172278778386844,
+        "hgb_full": 0.5187940485512921,
+        "conditional_logit_full": 0.5074393108848865
+      },
+      {
+        "bucket": "5-15m",
+        "n": 1260,
+        "coverage": 0.9436507936507936,
+        "engine_top": 0.5007936507936508,
+        "logreg_full": 0.5047619047619047,
+        "hgb_full": 0.5071428571428571,
+        "conditional_logit_full": 0.5047619047619047
+      },
+      {
+        "bucket": "15-60m",
+        "n": 1072,
+        "coverage": 0.9430970149253731,
+        "engine_top": 0.542910447761194,
+        "logreg_full": 0.5447761194029851,
+        "hgb_full": 0.5447761194029851,
+        "conditional_logit_full": 0.5410447761194029
+      },
+      {
+        "bucket": ">=60m",
+        "n": 760,
+        "coverage": 0.9486842105263158,
+        "engine_top": 0.5592105263157895,
+        "logreg_full": 0.5592105263157895,
+        "hgb_full": 0.5631578947368421,
+        "conditional_logit_full": 0.5526315789473685
+      }
+    ],
+    "by_mover_rating": [
+      {
+        "bucket": "<2500",
+        "n": 908,
+        "coverage": 0.9515418502202643,
+        "engine_top": 0.4955947136563877,
+        "logreg_full": 0.4977973568281938,
+        "hgb_full": 0.4988986784140969,
+        "conditional_logit_full": 0.4790748898678414
+      },
+      {
+        "bucket": "2500-2599",
+        "n": 1709,
+        "coverage": 0.9391456992393212,
+        "engine_top": 0.489174956114687,
+        "logreg_full": 0.48624926857811585,
+        "hgb_full": 0.4885898186073727,
+        "conditional_logit_full": 0.47981275599765943
+      },
+      {
+        "bucket": "2600-2699",
+        "n": 2373,
+        "coverage": 0.9477454698693637,
+        "engine_top": 0.5141171512852929,
+        "logreg_full": 0.5132743362831859,
+        "hgb_full": 0.5191740412979351,
+        "conditional_logit_full": 0.5124315212810788
+      },
+      {
+        "bucket": ">=2700",
+        "n": 2906,
+        "coverage": 0.9473503097040605,
+        "engine_top": 0.5498967653131452,
+        "logreg_full": 0.5505849965588437,
+        "hgb_full": 0.5519614590502409,
+        "conditional_logit_full": 0.5481761871988988
+      }
+    ],
+    "by_engine_ambiguity": [
+      {
+        "bucket": "<30 cp",
+        "n": 4628,
+        "coverage": 1.0,
+        "engine_top": 0.4444684528954192,
+        "logreg_full": 0.4442523768366465,
+        "hgb_full": 0.4496542783059637,
+        "conditional_logit_full": 0.4403630077787381
+      },
+      {
+        "bucket": "30-99 cp",
+        "n": 1574,
+        "coverage": 1.0,
+        "engine_top": 0.627700127064803,
+        "logreg_full": 0.627700127064803,
+        "hgb_full": 0.6264294790343075,
+        "conditional_logit_full": 0.6226175349428208
+      },
+      {
+        "bucket": ">=100 cp",
+        "n": 1127,
+        "coverage": 1.0,
+        "engine_top": 0.8695652173913043,
+        "logreg_full": 0.8695652173913043,
+        "hgb_full": 0.870452528837622,
+        "conditional_logit_full": 0.8686779059449867
+      },
+      {
+        "bucket": "single candidate",
+        "n": 567,
+        "coverage": 0.25044091710758376,
+        "engine_top": 0.13932980599647266,
+        "logreg_full": 0.13580246913580246,
+        "hgb_full": 0.13403880070546736,
+        "conditional_logit_full": 0.11816578483245149
+      }
+    ]
+  },
+  "model_details": {
+    "linear_engine_only_features": [
+      "rank",
+      "score_cp",
+      "score_gap",
+      "score_gap_log",
+      "is_best",
+      "is_mate",
+      "piece_pawn",
+      "piece_knight",
+      "piece_bishop",
+      "piece_rook",
+      "piece_queen",
+      "piece_king",
+      "is_capture",
+      "is_check",
+      "is_castle",
+      "is_promotion",
+      "is_en_passant",
+      "is_pawn_push",
+      "captured_value",
+      "to_center",
+      "ply",
+      "non_pawn_material"
+    ],
+    "linear_full_features": [
+      "rank",
+      "score_cp",
+      "score_gap",
+      "score_gap_log",
+      "is_best",
+      "is_mate",
+      "piece_pawn",
+      "piece_knight",
+      "piece_bishop",
+      "piece_rook",
+      "piece_queen",
+      "piece_king",
+      "is_capture",
+      "is_check",
+      "is_castle",
+      "is_promotion",
+      "is_en_passant",
+      "is_pawn_push",
+      "captured_value",
+      "to_center",
+      "ply",
+      "non_pawn_material",
+      "mover_elo",
+      "opponent_elo",
+      "elo_diff",
+      "clock_log10",
+      "clock_ratio",
+      "increment_s",
+      "tc_standard",
+      "tc_rapid",
+      "tc_blitz",
+      "gap_over_100",
+      "elo_centered",
+      "clock_centered",
+      "gap_x_elo",
+      "gap_x_clock",
+      "rank_x_elo",
+      "rank_x_clock",
+      "is_capture_x_clock",
+      "is_capture_x_elo",
+      "is_check_x_clock",
+      "is_check_x_elo",
+      "is_castle_x_clock",
+      "is_castle_x_elo",
+      "is_pawn_push_x_clock",
+      "is_pawn_push_x_elo",
+      "piece_queen_x_clock",
+      "piece_queen_x_elo",
+      "piece_king_x_clock",
+      "piece_king_x_elo"
+    ],
+    "tree_full_features": [
+      "rank",
+      "score_cp",
+      "score_gap",
+      "score_gap_log",
+      "is_best",
+      "is_mate",
+      "piece_pawn",
+      "piece_knight",
+      "piece_bishop",
+      "piece_rook",
+      "piece_queen",
+      "piece_king",
+      "is_capture",
+      "is_check",
+      "is_castle",
+      "is_promotion",
+      "is_en_passant",
+      "is_pawn_push",
+      "captured_value",
+      "to_center",
+      "ply",
+      "non_pawn_material",
+      "mover_elo",
+      "opponent_elo",
+      "elo_diff",
+      "clock_log10",
+      "clock_ratio",
+      "increment_s",
+      "tc_standard",
+      "tc_rapid",
+      "tc_blitz"
+    ],
+    "conditional_logit_features": [
+      "rank",
+      "score_cp",
+      "score_gap",
+      "score_gap_log",
+      "is_best",
+      "is_mate",
+      "piece_pawn",
+      "piece_knight",
+      "piece_bishop",
+      "piece_rook",
+      "piece_queen",
+      "piece_king",
+      "is_capture",
+      "is_check",
+      "is_castle",
+      "is_promotion",
+      "is_en_passant",
+      "is_pawn_push",
+      "captured_value",
+      "to_center",
+      "gap_over_100",
+      "gap_x_elo",
+      "gap_x_clock",
+      "rank_x_elo",
+      "rank_x_clock",
+      "is_capture_x_clock",
+      "is_capture_x_elo",
+      "is_check_x_clock",
+      "is_check_x_elo",
+      "is_castle_x_clock",
+      "is_castle_x_elo",
+      "is_pawn_push_x_clock",
+      "is_pawn_push_x_elo",
+      "piece_queen_x_clock",
+      "piece_queen_x_elo",
+      "piece_king_x_clock",
+      "piece_king_x_elo"
+    ],
+    "conditional_logit_l2": 0.01,
+    "logreg_alpha": 1.0,
+    "hgb": {
+      "max_iter": 250,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 40,
+      "l2_regularization": 1.0,
+      "early_stopping": false,
+      "random_state": 42
+    }
+  },
+  "caveats": [
+    "FIDE ratings from broadcasts are used directly; models such as Allie/Maia are trained on Lichess ratings.",
+    "Only 6 events are included in this first run; each test time control is a single unseen event, so per-event and per-time-control numbers are noisy and event style can matter.",
+    "Predictions are restricted to Stockfish's top-8 MultiPV candidates at 60k nodes; out-of-candidate moves count as misses.",
+    "The engine baseline is Stockfish at the same 60k-node budget, not Lichess's deeper server analysis; beating (or failing to beat) this baseline does not directly prove the same against the live broadcast arrow.",
+    "Clock at start of move is derived from previous post-move clock + increment; move-1 rows with feed offsets are excluded by the non-negative think-time check.",
+    "This is an exploratory experiment, not a merged Lichess feature or a calibration study."
+  ]
+}

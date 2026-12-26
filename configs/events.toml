@@ -1,0 +1,66 @@
+# Curated top-level Lichess broadcasts for the first experiment.
+#
+# Splits are by event so the test set is an unseen tournament, not just unseen
+# moves from the same games. `base_s` and `increment_s` come from the event's
+# published time control and are used to derive the clock at the start of a
+# move from the PGN's post-move `[%clk]` comments.
+#
+# Events with multi-stage time controls (for example "40 moves in 120 min, then
+# +30 min and 30s increment from move 41") are intentionally left out for now.
+
+[[events]]
+id = "1TRgailV"
+name = "Chessfestival Groningen 2026 | Open A"
+tier = 4
+fide_tc = "standard"
+split = "train"
+base_s = 5400
+increment_s = 30
+
+[[events]]
+id = "xtyLETc4"
+name = "Tata Steel India Rapid & Blitz 2026 | Rapid Men"
+tier = 5
+fide_tc = "rapid"
+split = "train"
+base_s = 900
+increment_s = 10
+
+[[events]]
+id = "Tpp32mlK"
+name = "Tata Steel India Rapid & Blitz 2026 | Blitz Men"
+tier = 5
+fide_tc = "blitz"
+split = "train"
+base_s = 180
+increment_s = 2
+
+[[events]]
+id = "41LetKY0"
+name = "Chennai Grand Masters 2026"
+tier = 5
+fide_tc = "standard"
+split = "test"
+base_s = 5400
+increment_s = 30
+
+[[events]]
+id = "90FkeaX7"
+name = "Vugar Gashimov Memorial 2026 | Blitz"
+tier = 4
+fide_tc = "blitz"
+split = "test"
+base_s = 180
+increment_s = 2
+
+[[events]]
+id = "wUgQa6Qd"
+name = "FIDE World Rapid & Blitz Championships 2026 | Rapid | Open | Boards 1-30"
+tier = 5
+fide_tc = "rapid"
+split = "test"
+base_s = 900
+increment_s = 10
+# Snapshot the first finished round for reproducibility. More finished rounds
+# can be added later once the pipeline has been validated.
+rounds = ["NlCPBXB4"]

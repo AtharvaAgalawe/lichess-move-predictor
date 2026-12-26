@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Downloaded data, engine binaries and generated artifacts
+data/raw/
+data/processed/
+data/engine/
+models/
+tools/
+reports/large/
+reports/smoke_*
+
+*.egg-info/
+.DS_Store
