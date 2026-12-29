@@ -135,16 +135,6 @@ def _position_correctness(positions: pd.DataFrame, predictions: pd.DataFrame) ->
     return (mapped == positions["actual_uci"]).fillna(False).astype(bool)
 
 
-def _top_gap_by_key(candidates: pd.DataFrame) -> pd.Series:
-    def gap(group: pd.DataFrame) -> float:
-        group = group.sort_values("candidate_rank")
-        if len(group) < 2:
-            return float("nan")
-        return float(group["score_cp"].iloc[0] - group["score_cp"].iloc[1])
-
-    return candidates.groupby("key")[["candidate_rank", "score_cp"]].apply(gap)
-
-
 def _bucket_breakdown(
     positions: pd.DataFrame,
     column: str,
@@ -230,7 +220,6 @@ def run_experiment(
     if positions.empty or candidates.empty:
         raise RuntimeError("No positions/candidates after filtering")
 
-    positions["top_gap_cp"] = positions["key"].map(_top_gap_by_key(candidates))
     positions["correct_engine_top"] = positions["engine_top_correct"].astype(bool)
 
     train_mask = candidates["split"] == "train"

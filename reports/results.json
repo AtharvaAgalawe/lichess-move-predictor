@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-26T12:56:42+00:00",
+  "generated_at_utc": "2026-12-29T20:21:56+00:00",
   "experiment": "candidate reranking on top-level Lichess broadcasts",
   "filters": {
     "min_rating_both": 2400,
@@ -408,39 +408,39 @@
     "by_engine_ambiguity": [
       {
         "bucket": "<30 cp",
-        "n": 4628,
-        "coverage": 1.0,
-        "engine_top": 0.4444684528954192,
-        "logreg_full": 0.4442523768366465,
-        "hgb_full": 0.4496542783059637,
-        "conditional_logit_full": 0.4403630077787381
+        "n": 5066,
+        "coverage": 0.9336754836162653,
+        "engine_top": 0.4139360442163443,
+        "logreg_full": 0.4133438610343466,
+        "hgb_full": 0.4180813264903277,
+        "conditional_logit_full": 0.40781681800236874
       },
       {
         "bucket": "30-99 cp",
-        "n": 1574,
-        "coverage": 1.0,
-        "engine_top": 0.627700127064803,
-        "logreg_full": 0.627700127064803,
-        "hgb_full": 0.6264294790343075,
-        "conditional_logit_full": 0.6226175349428208
+        "n": 1649,
+        "coverage": 0.9545178896300789,
+        "engine_top": 0.5991510006064281,
+        "logreg_full": 0.5991510006064281,
+        "hgb_full": 0.5979381443298969,
+        "conditional_logit_full": 0.5942995755003032
       },
       {
         "bucket": ">=100 cp",
-        "n": 1127,
-        "coverage": 1.0,
-        "engine_top": 0.8695652173913043,
-        "logreg_full": 0.8695652173913043,
-        "hgb_full": 0.870452528837622,
-        "conditional_logit_full": 0.8686779059449867
+        "n": 1143,
+        "coverage": 0.9877515310586177,
+        "engine_top": 0.8582677165354331,
+        "logreg_full": 0.8582677165354331,
+        "hgb_full": 0.8591426071741033,
+        "conditional_logit_full": 0.8573928258967629
       },
       {
         "bucket": "single candidate",
-        "n": 567,
-        "coverage": 0.25044091710758376,
-        "engine_top": 0.13932980599647266,
-        "logreg_full": 0.13580246913580246,
-        "hgb_full": 0.13403880070546736,
-        "conditional_logit_full": 0.11816578483245149
+        "n": 38,
+        "coverage": 1.0,
+        "engine_top": 1.0,
+        "logreg_full": 1.0,
+        "hgb_full": 1.0,
+        "conditional_logit_full": 1.0
       }
     ]
   },

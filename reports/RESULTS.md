@@ -1,6 +1,6 @@
 # Experiment results: top-level broadcast move prediction
 
-Generated: 2026-12-26T12:56:42+00:00  
+Generated: 2026-12-29T20:21:56+00:00  
 Status: preliminary standalone experiment, not a final model and not part of Lichess.
 
 ## Question
@@ -71,10 +71,10 @@ On held-out top-level Lichess broadcast positions, can a cheap reranker over Sto
 
 | engine gap | positions | top-8 coverage | engine top move | logreg_full | hgb_full | conditional_logit_full |
 |---|---|---|---|---|---|---|
-| <30 cp | 4628 | 100.0% | 44.4% | 44.4% | 45.0% | 44.0% |
-| 30-99 cp | 1574 | 100.0% | 62.8% | 62.8% | 62.6% | 62.3% |
-| >=100 cp | 1127 | 100.0% | 87.0% | 87.0% | 87.0% | 86.9% |
-| single candidate | 567 | 25.0% | 13.9% | 13.6% | 13.4% | 11.8% |
+| <30 cp | 5066 | 93.4% | 41.4% | 41.3% | 41.8% | 40.8% |
+| 30-99 cp | 1649 | 95.5% | 59.9% | 59.9% | 59.8% | 59.4% |
+| >=100 cp | 1143 | 98.8% | 85.8% | 85.8% | 85.9% | 85.7% |
+| single candidate | 38 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% |
 
 ### Test accuracy by unseen event
 

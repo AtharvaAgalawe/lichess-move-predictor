@@ -216,6 +216,15 @@ def build_frames(
         covered = any(c["uci"] == actual_uci for c in candidates)
         rank1_uci = next((c["uci"] for c in candidates if c["rank"] == 1), None)
 
+        ranked_candidates = sorted(candidates, key=lambda c: c["rank"])
+        # MultiPV lines at a fixed node budget can very occasionally report a slightly
+        # higher score for rank 2 than rank 1; clamp the gap at zero for bucketing.
+        top_gap_cp = (
+            float(max(0.0, ranked_candidates[0]["score_cp"] - ranked_candidates[1]["score_cp"]))
+            if len(ranked_candidates) >= 2
+            else float("nan")
+        )
+
         start_clock_s = float(move_row["start_clock_s"])
         mover_elo = float(move_row["mover_elo"])
         opponent_elo = float(move_row["opponent_elo"])
@@ -249,6 +258,7 @@ def build_frames(
                 "actual_san": move_row["san"],
                 "covered": bool(covered),
                 "engine_top_correct": rank1_uci == actual_uci,
+                "top_gap_cp": top_gap_cp,
                 "engine_candidate_count": len(candidates),
                 "engine_mean_ms": float(engine_row.get("elapsed_ms") or 0.0),
             }
