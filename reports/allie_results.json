@@ -1,0 +1,248 @@
+{
+  "generated_at_utc": "2026-12-29T20:43:43+00:00",
+  "experiment": "Allie evaluation on held-out top-level Lichess broadcasts",
+  "engine_tag": "sf19_mpv8_n60k",
+  "filters": {
+    "min_rating_both": 2400,
+    "min_ply": 8
+  },
+  "engine_top1_all": 0.5197568389057751,
+  "test_positions": 7896,
+  "engine_covered_positions": 7471,
+  "models": [
+    {
+      "label": "allie-2.2",
+      "model": "yimingzhang/allie-2.2",
+      "allie_version": "3.0.0",
+      "backend": "rust",
+      "threads": 8,
+      "search": 0,
+      "prediction_file": "data/processed/allie/allie-2.2_test.jsonl",
+      "selected": 7896,
+      "matched": 7896,
+      "errors": 0,
+      "test_positions": 7896,
+      "test_top1_all": 0.6175278622087133,
+      "test_top1_engine_covered": 0.637933342256726,
+      "engine_top1_all": 0.5197568389057751,
+      "engine_top1_covered": 0.5493240530049525,
+      "wins_vs_engine_top": 1742,
+      "losses_vs_engine_top": 970,
+      "net_gain_positions": 772,
+      "gain_pp": 9.777102330293818,
+      "mcnemar_exact_p": 2.954481822571453e-50,
+      "both_correct": 3134,
+      "both_wrong": 2050,
+      "allie_only_correct": 1742,
+      "engine_only_correct": 970,
+      "mean_p_actual_matched": 0.5056360960536981,
+      "nll_matched": 1.0802928191108465,
+      "allie_top_outside_engine_top8": 470,
+      "allie_top_outside_engine_top8_wins_vs_engine": 110,
+      "latency_mean_ms": 23.315497340425534,
+      "latency_median_ms": 23.057499999999997,
+      "latency_p95_ms": 29.389
+    },
+    {
+      "label": "allie-2.3",
+      "model": "yimingzhang/allie-2.3",
+      "allie_version": "3.0.0",
+      "backend": "rust",
+      "threads": 8,
+      "search": 0,
+      "prediction_file": "data/processed/allie/allie-2.3_test.jsonl",
+      "selected": 7896,
+      "matched": 7896,
+      "errors": 0,
+      "test_positions": 7896,
+      "test_top1_all": 0.6256332320162108,
+      "test_top1_engine_covered": 0.6458305447731227,
+      "engine_top1_all": 0.5197568389057751,
+      "engine_top1_covered": 0.5493240530049525,
+      "wins_vs_engine_top": 1770,
+      "losses_vs_engine_top": 934,
+      "net_gain_positions": 836,
+      "gain_pp": 10.587639311043572,
+      "mcnemar_exact_p": 5.993295355748252e-59,
+      "both_correct": 3170,
+      "both_wrong": 2022,
+      "allie_only_correct": 1770,
+      "engine_only_correct": 934,
+      "mean_p_actual_matched": 0.5148054025443263,
+      "nll_matched": 1.0538916722665579,
+      "allie_top_outside_engine_top8": 462,
+      "allie_top_outside_engine_top8_wins_vs_engine": 115,
+      "latency_mean_ms": 35.68249024822695,
+      "latency_median_ms": 36.8575,
+      "latency_p95_ms": 50.909
+    }
+  ],
+  "best_model": "allie-2.3",
+  "model_labels": [
+    "allie-2.2",
+    "allie-2.3"
+  ],
+  "breakdowns": {
+    "by_time_control": [
+      {
+        "bucket": "standard",
+        "n": 2504,
+        "engine_top": 0.5535143769968051,
+        "allie-2.2": 0.6337859424920128,
+        "allie-2.3": 0.6357827476038339
+      },
+      {
+        "bucket": "rapid",
+        "n": 2828,
+        "engine_top": 0.5113154172560113,
+        "allie-2.2": 0.6050212164073551,
+        "allie-2.3": 0.6138613861386139
+      },
+      {
+        "bucket": "blitz",
+        "n": 2564,
+        "engine_top": 0.4960998439937597,
+        "allie-2.2": 0.6154446177847114,
+        "allie-2.3": 0.6287051482059283
+      }
+    ],
+    "by_start_clock": [
+      {
+        "bucket": "<15s",
+        "n": 751,
+        "engine_top": 0.4673768308921438,
+        "allie-2.2": 0.6205059920106525,
+        "allie-2.3": 0.6378162450066578
+      },
+      {
+        "bucket": "15-60s",
+        "n": 1499,
+        "engine_top": 0.5270180120080054,
+        "allie-2.2": 0.6137424949966644,
+        "allie-2.3": 0.6157438292194797
+      },
+      {
+        "bucket": "1-5m",
+        "n": 2554,
+        "engine_top": 0.5187940485512921,
+        "allie-2.2": 0.6217697729052467,
+        "allie-2.3": 0.6350822239624119
+      },
+      {
+        "bucket": "5-15m",
+        "n": 1260,
+        "engine_top": 0.5007936507936508,
+        "allie-2.2": 0.5880952380952381,
+        "allie-2.3": 0.5976190476190476
+      },
+      {
+        "bucket": "15-60m",
+        "n": 1072,
+        "engine_top": 0.542910447761194,
+        "allie-2.2": 0.6128731343283582,
+        "allie-2.3": 0.6119402985074627
+      },
+      {
+        "bucket": ">=60m",
+        "n": 760,
+        "engine_top": 0.5592105263157895,
+        "allie-2.2": 0.6631578947368421,
+        "allie-2.3": 0.6671052631578948
+      }
+    ],
+    "by_mover_rating": [
+      {
+        "bucket": "<2500",
+        "n": 908,
+        "engine_top": 0.4955947136563877,
+        "allie-2.2": 0.6013215859030837,
+        "allie-2.3": 0.6112334801762115
+      },
+      {
+        "bucket": "2500-2599",
+        "n": 1709,
+        "engine_top": 0.489174956114687,
+        "allie-2.2": 0.6003510825043885,
+        "allie-2.3": 0.6091281451141018
+      },
+      {
+        "bucket": "2600-2699",
+        "n": 2373,
+        "engine_top": 0.5141171512852929,
+        "allie-2.2": 0.6194690265486725,
+        "allie-2.3": 0.6325326590813316
+      },
+      {
+        "bucket": ">=2700",
+        "n": 2906,
+        "engine_top": 0.5498967653131452,
+        "allie-2.2": 0.6311080523055747,
+        "allie-2.3": 0.6342050929112182
+      }
+    ],
+    "by_engine_ambiguity": [
+      {
+        "bucket": "<30 cp",
+        "n": 5066,
+        "engine_top": 0.4139360442163443,
+        "allie-2.2": 0.5633636004737466,
+        "allie-2.3": 0.5716541650217134
+      },
+      {
+        "bucket": "30-99 cp",
+        "n": 1649,
+        "engine_top": 0.5991510006064281,
+        "allie-2.2": 0.6234081261370528,
+        "allie-2.3": 0.6349302607640994
+      },
+      {
+        "bucket": ">=100 cp",
+        "n": 1143,
+        "engine_top": 0.8582677165354331,
+        "allie-2.2": 0.8363954505686789,
+        "allie-2.3": 0.8390201224846894
+      },
+      {
+        "bucket": "single candidate",
+        "n": 38,
+        "engine_top": 1.0,
+        "allie-2.2": 1.0,
+        "allie-2.3": 1.0
+      }
+    ],
+    "by_event": [
+      {
+        "bucket": "Chennai Grand Masters 2026 (standard)",
+        "event_id": "41LetKY0",
+        "n": 2504,
+        "engine_top": 0.5535143769968051,
+        "allie-2.2": 0.6337859424920128,
+        "allie-2.3": 0.6357827476038339
+      },
+      {
+        "bucket": "Vugar Gashimov Memorial 2026 | Blitz (blitz)",
+        "event_id": "90FkeaX7",
+        "n": 2564,
+        "engine_top": 0.4960998439937597,
+        "allie-2.2": 0.6154446177847114,
+        "allie-2.3": 0.6287051482059283
+      },
+      {
+        "bucket": "FIDE World Rapid & Blitz Championships 2026 | Rapid | Open | Boards 1-30 (rapid)",
+        "event_id": "wUgQa6Qd",
+        "n": 2828,
+        "engine_top": 0.5113154172560113,
+        "allie-2.2": 0.6050212164073551,
+        "allie-2.3": 0.6138613861386139
+      }
+    ]
+  },
+  "caveats": [
+    "Allie was given the broadcast FIDE ratings directly. Allie's documented scale is Lichess ratings, so calibration may change these results.",
+    "Only three unseen test events are used (one per time control: classical, rapid, blitz), so subgroup numbers are noisy and event style can matter.",
+    "The engine baseline is Stockfish's top move at 60k nodes from the first experiment, not Lichess's deeper live broadcast analysis.",
+    "Allie predictions here include no tree search (search=0) and no rating calibration; Allie 2.3S or calibrated ratings may score differently.",
+    "Clock inputs are the PGN post-move clocks of previous moves only; the current move and future clocks are never passed. The mover's start-of-move clock is derived by Allie from those clocks and the event increment.",
+    "Latency was measured in a CPU-only Docker container with 8 engine threads, processing positions in game order so a single game's session is reused; first-call model loading is excluded."
+  ]
+}

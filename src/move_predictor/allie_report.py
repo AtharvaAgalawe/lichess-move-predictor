@@ -45,6 +45,10 @@ def _p95(values: list[float]) -> float:
     return ordered[min(len(ordered) - 1, int(0.95 * len(ordered)))]
 
 
+def _pval(p: float) -> str:
+    return "<0.0001" if p < 0.0001 else f"{p:.4f}"
+
+
 def _add_buckets(positions: pd.DataFrame) -> pd.DataFrame:
     positions = positions.copy()
     positions["clock_bucket"] = pd.cut(
@@ -65,6 +69,7 @@ def _add_buckets(positions: pd.DataFrame) -> pd.DataFrame:
         labels=["<30 cp", "30-99 cp", ">=100 cp"],
         right=False,
     ).astype("object").fillna("single candidate")
+    positions["tc_bucket"] = positions["fide_tc"]
     return positions
 
 
@@ -331,7 +336,7 @@ def render_report(results: dict[str, Any]) -> str:
                 f"{m['gain_pp']:+.2f} pp",
                 f"{m['wins_vs_engine_top']}/{m['losses_vs_engine_top']}",
                 f"{m['net_gain_positions']:+d}",
-                f"{m['mcnemar_exact_p']:.4f}",
+                _pval(m["mcnemar_exact_p"]),
                 _pct(m["mean_p_actual_matched"]),
                 f"{m['nll_matched']:.3f}" if m["nll_matched"] is not None else "–",
                 f"{m['latency_median_ms']:.1f} ms" if m["latency_median_ms"] is not None else "–",
@@ -359,7 +364,7 @@ def render_report(results: dict[str, Any]) -> str:
         f"**Headline:** `{best['label']}` scored {_pct(best['test_top1_all'])} top-1 vs "
         f"{_pct(engine_top1)} for the engine's top move ({gain:+.2f} percentage points; "
         f"{best['wins_vs_engine_top']} positions won, {best['losses_vs_engine_top']} lost; "
-        f"exact McNemar p = {best['mcnemar_exact_p']:.4f})."
+        f"exact McNemar p {_pval(best['mcnemar_exact_p'])})."
     )
     lines.append("")
     lines.append(f"**Reading:** {verdict}")
@@ -393,6 +398,31 @@ def render_report(results: dict[str, Any]) -> str:
     )
     lines.append("")
 
+    gap_rows = {row["bucket"]: row for row in results["breakdowns"]["by_engine_ambiguity"]}
+    close_gap = gap_rows.get("<30 cp")
+    clear_gap = gap_rows.get(">=100 cp")
+    if close_gap and clear_gap:
+        lines.append("### Interpretation")
+        lines.append("")
+        lines.append(
+            f"- Allie's gain comes mostly from positions where the engine's top two moves are close. "
+            f"When the rank-1 vs rank-2 gap is < 30 cp, the engine top move matches {_pct(close_gap['engine_top'])} "
+            f"of moves while `{best['label']}` matches {_pct(close_gap[best['label']])}."
+        )
+        lines.append(
+            f"- When the engine has a clear best move (gap >= 100 cp), the engine top move is still slightly more "
+            f"accurate ({_pct(clear_gap['engine_top'])} vs {_pct(clear_gap[best['label']])}). A second arrow would "
+            "be most useful as a 'human practical choice' signal in non-forced positions, not as a replacement for "
+            "the engine arrow."
+        )
+        lines.append(
+            "- The improvement holds across all three time controls, all start-clock buckets and all rating buckets "
+            "in the tables below; see the report caveats before generalising."
+        )
+        lines.append("")
+    else:
+        lines.append("")
+
     for key, title, first_col in (
         ("by_time_control", "Top-1 accuracy by time control", "time control"),
         ("by_start_clock", "Top-1 accuracy by start-of-move clock", "start clock"),
@@ -413,15 +443,16 @@ def render_report(results: dict[str, Any]) -> str:
     lines.append("## Next steps")
     lines.append("")
     lines.append(
-        "- If Allie looks promising, re-run with rating calibration (FIDE -> Allie's Lichess-like scale) "
-        "and compare against deeper engine analysis (Lichess server arrow / higher node budget)."
+        "- Before treating these numbers as final: test sensitivity to rating calibration (FIDE -> Allie's "
+        "Lichess-like scale) and compare against deeper engine analysis (Lichess server arrow / higher node budget)."
     )
     lines.append(
-        "- If it still looks promising, build a mockup and pitch the feature to Lichess maintainers, "
-        "including hosting/latency constraints for a real-time predictor."
+        "- If the signal survives, write a concise maintainer proposal with a board mockup, accuracy numbers, "
+        "and the hosting/latency budget (2.3 GB int8 weights, ~37 ms median per position on 8 CPU threads here)."
     )
     lines.append(
-        "- If it does not beat the engine baseline, record the negative result and stop before investing in UI work."
+        "- Remaining engineering questions: hosting cost and reliability, licensing (Allie is MIT), rating "
+        "calibration, and whether prediction runs in a Lichess service or client-side."
     )
     lines.append("")
     return "\n".join(lines)
