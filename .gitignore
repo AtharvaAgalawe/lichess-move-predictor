@@ -1,10 +1,18 @@
-.venv/
+# Python
 __pycache__/
 *.py[cod]
+*.egg-info/
+.venv/
+venv/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
 
-# Downloaded data, engine binaries and generated artifacts
+# Local data, binaries, caches and generated artifacts
 data/raw/
 data/processed/
 data/engine/
@@ -13,5 +21,14 @@ tools/
 reports/large/
 reports/smoke_*
 
-*.egg-info/
+# Logs, local environment and secrets
+*.log
+.env
+.env.*
+!.env.example
+
+# Editors and OS files
+.idea/
+.vscode/
 .DS_Store
+Thumbs.db
