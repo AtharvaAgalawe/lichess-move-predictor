@@ -443,12 +443,12 @@ def render_report(results: dict[str, Any]) -> str:
     lines.append("## Next steps")
     lines.append("")
     lines.append(
-        "- Compare Allie against a deeper Stockfish baseline (closer to Lichess's live broadcast analysis, "
-        "which uses a much larger node budget than 60k nodes)."
+        "- Deep-baseline follow-up: see `reports/DEEP_ENGINE_RESULTS.md` for a 300-position check against "
+        "Stockfish 19 at 5,000,000 nodes per move (closer to Lichess's server analysis budget)."
     )
     lines.append(
-        "- If the signal survives, write a concise maintainer proposal with a board mockup, accuracy numbers, "
-        "and the hosting/latency budget (2.3 GB int8 weights, ~37 ms median per position on 8 CPU threads here)."
+        "- Next: write a concise maintainer proposal with a board mockup, accuracy numbers, and the hosting/latency "
+        "budget (2.3 GB int8 weights, ~37 ms median per position on 8 CPU threads here)."
     )
     lines.append(
         "- Remaining engineering questions: hosting cost and reliability, licensing (Allie is MIT), and "

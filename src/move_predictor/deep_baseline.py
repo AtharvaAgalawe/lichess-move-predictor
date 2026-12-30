@@ -442,7 +442,8 @@ def _render(results: dict[str, Any], df: pd.DataFrame) -> str:
     if significant:
         reading = (
             "Allie still beats the deeper engine baseline by a statistically significant margin on this sample. "
-            "Together with the full-test-set result, this supports moving toward rating/architecture validation and a maintainer proposal."
+            "Together with the full-test-set result, this supports moving toward a maintainer proposal and "
+            "architecture discussion."
         )
     else:
         reading = (
@@ -490,7 +491,8 @@ def _render(results: dict[str, Any], df: pd.DataFrame) -> str:
         )
         lines.append(
             "- Engineering budget to present: Allie 2.3 int8 weights (2.3 GB), ~37 ms median per position on 8 CPU "
-            "threads in our Docker test, 1.2 s model load when cached; Lichess hosting/architecture still to be agreed."
+            "threads and ~12 s model load with cached weights in our Docker test; Lichess hosting/architecture "
+            "still to be agreed."
         )
     else:
         lines.append("- Increase the deep-baseline sample before concluding; 300 positions is small for a modest gap.")

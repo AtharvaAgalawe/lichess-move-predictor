@@ -11,8 +11,8 @@ affiliated with Lichess. It is a standalone experiment on the `dev` branch.
 
 ## Status
 
-Two experiments are complete on the same held-out top-level broadcast positions
-(7,896 test positions from three unseen events):
+Three experiments are complete on held-out top-level broadcast positions from
+three unseen events (7,896 test positions for the full comparison):
 
 | Experiment | Test top-1 match | vs engine top move |
 |---|---:|---:|
@@ -31,15 +31,23 @@ Two experiments are complete on the same held-out top-level broadcast positions
   matches 57.2% vs 41.4% for the engine top move; when the gap is >= 100 cp,
   the engine top move is still slightly better (85.8% vs 83.9%).
   Report: [`reports/ALLIE_RESULTS.md`](reports/ALLIE_RESULTS.md).
+- Experiment 3 (deep-baseline check): on a 300-position held-out sample,
+  Stockfish 19 at 5,000,000 nodes/move (the node budget Lichess reports for
+  broadcast server analysis) matches 55.7% vs **65.3%** for Allie 2.3
+  (+9.67 pp; 63 wins, 34 losses; exact McNemar p = 0.0042). Deep search changed
+  the top move on 125/300 positions but did not improve top-1 accuracy on the
+  sample (55.7% vs 56.0% at 60k nodes).
+  Report: [`reports/DEEP_ENGINE_RESULTS.md`](reports/DEEP_ENGINE_RESULTS.md).
 
 Ratings are the raw **FIDE** ratings from the broadcasts, which is deliberate:
 the target games are OTB tournaments. Only three test events are used (one per
-time control), the engine baseline is 60k-node Stockfish rather than Lichess's
-deeper server analysis, and Allie ran without tree search.
+time control), Allie ran without tree search, and the full 7,896-position engine
+baseline is 60k-node Stockfish (Experiment 3 checks a 5M-node baseline on a
+300-position sample).
 
-Next steps: compare Allie against a deeper Stockfish baseline closer to
-Lichess's live broadcast analysis, then decide whether to write a maintainer
-proposal with a board mockup and hosting/latency budget.
+Next steps: draft a maintainer proposal with a board mockup, accuracy numbers
+and the hosting/latency budget, then ask maintainers for feedback before writing
+any `lila` pull request.
 
 ## Experiments
 
@@ -80,6 +88,30 @@ and returns its full move-probability distribution. No current or future move
 information is passed. Inference took a median 36.9 ms per position for Allie
 2.3 and 23.1 ms for Allie 2.2 (8 CPU threads, positions processed in game order
 so a game's session is reused; model loading excluded).
+
+### Experiment 3: deeper Stockfish baseline
+
+Lichess broadcast study data reported server analysis at 5,000,000 nodes per
+move, so we checked whether Allie's edge was an artefact of the 60k-node engine
+baseline. We sampled 300 held-out test positions (100 per unseen event,
+deterministic seed 42) and ran Stockfish 19 at 5,000,000 nodes/move (MultiPV 1,
+12 local CPU threads, median 4.9 s per position).
+
+| Predictor on the same 300 positions | Top-1 match |
+|---|---:|
+| Stockfish 19, 60k nodes (Experiment 1 baseline) | 56.0% |
+| Stockfish 19, 5,000,000 nodes (deep baseline) | 55.7% |
+| Allie 2.2, pure policy | 64.3% |
+| **Allie 2.3, pure policy** | **65.3%** |
+
+Allie 2.3 still beats the deep engine top move by +9.67 pp (63 wins, 34 losses,
+exact McNemar p = 0.0042) and stayed ahead on all three events (classical 62%
+vs 51%, blitz 69% vs 57%, rapid 65% vs 59%). The deeper search changed its top
+move on 125/300 positions, but that did not improve top-1 accuracy (55.7% vs
+56.0%): moving closer to the engine's best move is not the same as moving closer
+to what the human played. The sample is small (300 positions) and local engine
+threads/hash differ from Lichess's server, so this is a sanity check rather than
+a replacement for the full-test report.
 
 ## Reproduce
 
@@ -139,6 +171,21 @@ Allie outputs are cached under `data/processed/allie/` and can be re-read by
 `allie_report` without rerunning inference. Raw FIDE ratings are passed
 directly because the target games are OTB broadcasts.
 
+### Deep Stockfish baseline
+
+```bash
+# Analyse 300 held-out positions (100 per test event) at 5M nodes/move (~23 min here)
+uv run python -m move_predictor.deep_baseline run \
+  --per-event 100 --seed 42 --nodes 5000000 --threads 12 --hash-mb 512 \
+  --tag deep_sf19_mpv1_n5m_s100
+
+# Compare with Allie and regenerate reports/DEEP_ENGINE_RESULTS.md + deep_engine_results.json
+uv run python -m move_predictor.deep_baseline report \
+  --shallow-tag sf19_mpv8_n60k --deep-tag deep_sf19_mpv1_n5m_s100
+```
+
+The deep-engine cache is resumable under `data/engine/`.
+
 ## Project layout
 
 ```text
@@ -154,6 +201,7 @@ src/move_predictor/
   experiment.py              Experiment 1 training, evaluation, report
   allie_eval.py              Allie inference runner (runs in Allie's container)
   allie_report.py            Allie vs engine baseline comparison + report
+  deep_baseline.py           Deep Stockfish sample + Allie comparison report
 scripts/allie/
   Dockerfile                 CPU-only Allie environment, pinned Allie commit
   run.ps1 / run.sh           Container wrappers for Allie inference
@@ -162,6 +210,8 @@ reports/RESULTS.md           Experiment 1 report
 reports/results.json         Experiment 1 metrics and breakdowns
 reports/ALLIE_RESULTS.md     Experiment 2 report
 reports/allie_results.json   Experiment 2 metrics and breakdowns
+reports/DEEP_ENGINE_RESULTS.md   Experiment 3 report
+reports/deep_engine_results.json Experiment 3 metrics and breakdowns
 ```
 
 ## Data and attribution

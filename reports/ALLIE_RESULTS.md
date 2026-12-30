@@ -1,6 +1,6 @@
 # Allie evaluation on held-out top-level broadcasts
 
-Generated: 2026-12-30T18:24:17+00:00  
+Generated: 2026-12-30T18:52:01+00:00  
 Status: standalone experiment on the dev branch; not part of Lichess.
 
 ## Question
@@ -93,6 +93,6 @@ On the same held-out top-level broadcast positions as the first experiment, does
 
 ## Next steps
 
-- Compare Allie against a deeper Stockfish baseline (closer to Lichess's live broadcast analysis, which uses a much larger node budget than 60k nodes).
-- If the signal survives, write a concise maintainer proposal with a board mockup, accuracy numbers, and the hosting/latency budget (2.3 GB int8 weights, ~37 ms median per position on 8 CPU threads here).
+- Deep-baseline follow-up: see `reports/DEEP_ENGINE_RESULTS.md` for a 300-position check against Stockfish 19 at 5,000,000 nodes per move (closer to Lichess's server analysis budget).
+- Next: write a concise maintainer proposal with a board mockup, accuracy numbers, and the hosting/latency budget (2.3 GB int8 weights, ~37 ms median per position on 8 CPU threads here).
 - Remaining engineering questions: hosting cost and reliability, licensing (Allie is MIT), and whether prediction runs in a Lichess service or client-side.
