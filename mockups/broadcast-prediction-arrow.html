@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Likely move arrow — Lichess broadcast mockup</title>
+<style>
+  :root {
+    --bg: #15130f;
+    --panel: #201d19;
+    --panel-2: #2a2621;
+    --line: #3b352e;
+    --text: #f0ebe3;
+    --muted: #a89f94;
+    --soft: #c9c1b6;
+    --blue: #3478f6;
+    --violet: #bf5af2;
+    --board-light: #f0d9b5;
+    --board-dark: #b58863;
+    --green: #95bb72;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: "Noto Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding: 28px 34px 26px;
+  }
+  .page { max-width: 1212px; margin: 0 auto; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding-bottom: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--line);
+    font-size: 13px; color: var(--muted);
+  }
+  .crumbs span { color: #6c6258; margin: 0 7px; }
+  .crumbs strong { color: var(--soft); font-weight: 600; }
+  .tag {
+    font-size: 12px; color: var(--soft); border: 1px solid var(--line);
+    padding: 4px 9px; border-radius: 3px; background: rgba(255,255,255,0.025);
+  }
+  .layout {
+    display: grid; grid-template-columns: 560px minmax(0, 1fr); gap: 42px; align-items: start;
+  }
+  /* board column */
+  .board-col { min-width: 0; }
+  .player {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    height: 42px; margin: 0 2px;
+  }
+  .player-who { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .color-chip {
+    width: 12px; height: 12px; border-radius: 2px; border: 1px solid #64594f; flex: none;
+  }
+  .color-chip.white { background: #f4f1e8; }
+  .color-chip.black { background: #1a1613; }
+  .player-name { font-weight: 600; font-size: 15px; letter-spacing: 0.005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player-meta { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  .clock {
+    font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 650;
+    color: var(--soft); background: #1b1815; border: 1px solid #2f2a24;
+    border-radius: 4px; padding: 5px 9px 5px 10px; display: inline-flex; align-items: center; gap: 6px;
+    letter-spacing: 0.01em;
+  }
+  .clock.running { color: #f6f0e8; background: #29241e; border-color: #51463a; }
+  .clock-icon { font-size: 8px; letter-spacing: 1px; color: var(--green); }
+  .board-wrap {
+    position: relative; width: 560px; height: 560px;
+    border-radius: 3px; overflow: hidden; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+  }
+  .board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; height: 100%; }
+  .sq { position: relative; display: flex; align-items: center; justify-content: center; }
+  .sq.light { background: var(--board-light); }
+  .sq.dark { background: var(--board-dark); }
+  .piece {
+    font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif;
+    font-size: 49px; line-height: 1; position: relative; z-index: 1; user-select: none;
+    transform: translateY(-1px);
+  }
+  .piece.white { color: #ffffff; -webkit-text-stroke: 1.6px #211b16; text-shadow: 0 2px 1px rgba(0,0,0,0.25); }
+  .piece.black { color: #1d1814; -webkit-text-stroke: 1.1px #efe5d6; text-shadow: 0 2px 1px rgba(0,0,0,0.25); }
+  .coord { position: absolute; font-size: 11px; font-weight: 700; line-height: 1; opacity: 0.62; letter-spacing: 0.02em; }
+  .light .coord { color: #9b6c45; }
+  .dark .coord { color: #f0d9b5; }
+  .coord-file { right: 4px; bottom: 3px; }
+  .coord-rank { left: 4px; top: 3px; }
+  .arrows { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+  .arrows g { filter: drop-shadow(0 2px 2px rgba(0,0,0,0.35)); }
+  .board-caption {
+    display: flex; justify-content: space-between; gap: 18px; align-items: baseline;
+    margin-top: 11px; color: var(--muted); font-size: 13px;
+  }
+  .board-caption strong { color: var(--soft); font-weight: 600; }
+  .board-caption .moves { font-variant-numeric: tabular-nums; color: #958b80; white-space: nowrap; }
+  /* brief column */
+  .brief { padding-top: 4px; min-width: 0; }
+  h1 { font-size: 34px; line-height: 1.08; letter-spacing: -0.015em; font-weight: 680; margin: 0 0 12px; }
+  .lede { font-size: 16px; line-height: 1.55; color: var(--soft); margin: 0 0 22px; max-width: 54ch; }
+  .legend { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .legend-row { display: flex; gap: 15px; align-items: center; padding: 13px 0; }
+  .legend-row + .legend-row { border-top: 1px solid rgba(59,53,46,0.62); }
+  .swatch { flex: none; width: 58px; height: 30px; overflow: visible; }
+  .swatch g { filter: drop-shadow(0 1px 1px rgba(0,0,0,0.3)); }
+  .row-title { font-size: 15px; font-weight: 600; color: var(--text); line-height: 1.25; }
+  .row-sub { font-size: 13.5px; color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .row-sub b { color: var(--text); font-weight: 600; }
+  .note { margin: 11px 0 0; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+  .rule { height: 1px; background: var(--line); margin: 19px 0; border: 0; }
+  .inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; }
+  .inputs dt { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
+  .inputs dd { margin: 0; font-size: 15px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+  .frozen {
+    font-size: 11px; font-weight: 600; color: #d9c8b3; background: #2f2922;
+    border: 1px solid #4a4035; border-radius: 3px; padding: 1px 5px; margin-left: 4px; vertical-align: 1px;
+  }
+  .agree { display: flex; gap: 15px; align-items: flex-start; }
+  .agree .swatch { margin-top: 1px; }
+  .agree .note { margin-top: 3px; }
+  .evidence { background: #1b1815; border: 1px solid var(--line); border-radius: 4px; padding: 15px 16px 14px; }
+  .evidence-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 11px; }
+  .evidence-title { font-size: 13px; font-weight: 600; color: var(--soft); }
+  .evidence-sub { font-size: 12px; color: #8f857a; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 22px; }
+  .stat-num { font-size: 25px; font-weight: 680; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .stat-num.blue { color: #8db4ff; }
+  .stat-num.violet { color: #d9a6ff; }
+  .stat-label { font-size: 12.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .fineprint { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(59,53,46,0.7); font-size: 12px; line-height: 1.55; color: #948a7f; }
+  .fineprint b { color: var(--soft); font-weight: 600; }
+  .footnote { margin-top: 20px; padding-top: 13px; border-top: 1px solid var(--line); color: #8e8479; font-size: 12px; line-height: 1.55; }
+  .footnote a { color: #b5a99b; text-decoration: none; border-bottom: 1px solid #4d443b; }
+  @media (max-width: 1040px) {
+    body { padding: 20px; }
+    .layout { grid-template-columns: 1fr; gap: 28px; }
+    .board-col { max-width: 560px; }
+    .board-wrap { width: 100%; height: auto; aspect-ratio: 1; }
+  }
+  @media (max-width: 620px) {
+    .topbar { align-items: flex-start; flex-direction: column; gap: 9px; }
+    .inputs { grid-template-columns: 1fr 1fr; }
+    .player-meta { display: none; }
+    h1 { font-size: 29px; }
+    .board-caption { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="crumbs">Broadcasts<span>/</span>Chennai Grand Masters 2026<span>/</span><strong>Round 3</strong></div>
+    <div class="tag">Feature mockup · not live</div>
+  </header>
+
+  <main class="layout">
+    <section class="board-col" aria-label="Broadcast board mockup">
+      
+          <div class="player ">
+            <div class="player-who">
+              <span class="color-chip black" aria-hidden="true"></span>
+              <span class="player-name">Niemann, Hans Moke</span>
+              <span class="player-meta">GM · 2730</span>
+            </div>
+            <div class="clock ">
+              <span class="clock-icon" aria-hidden="true"></span>
+              59:38
+            </div>
+          </div>
+      <div class="board-wrap">
+        <div class="board" role="img" aria-label="Chess position after 16...Na3, White to move">
+          <div class="sq light" data-square="a8"><span class="piece black">♜</span><span class="coord coord-rank">8</span></div>
+<div class="sq dark" data-square="b8"></div>
+<div class="sq light" data-square="c8"></div>
+<div class="sq dark" data-square="d8"></div>
+<div class="sq light" data-square="e8"></div>
+<div class="sq dark" data-square="f8"><span class="piece black">♜</span></div>
+<div class="sq light" data-square="g8"><span class="piece black">♚</span></div>
+<div class="sq dark" data-square="h8"></div>
+<div class="sq dark" data-square="a7"><span class="piece black">♟</span><span class="coord coord-rank">7</span></div>
+<div class="sq light" data-square="b7"><span class="piece black">♟</span></div>
+<div class="sq dark" data-square="c7"></div>
+<div class="sq light" data-square="d7"></div>
+<div class="sq dark" data-square="e7"><span class="piece black">♝</span></div>
+<div class="sq light" data-square="f7"></div>
+<div class="sq dark" data-square="g7"><span class="piece black">♟</span></div>
+<div class="sq light" data-square="h7"><span class="piece black">♟</span></div>
+<div class="sq light" data-square="a6"><span class="coord coord-rank">6</span></div>
+<div class="sq dark" data-square="b6"></div>
+<div class="sq light" data-square="c6"><span class="piece black">♟</span></div>
+<div class="sq dark" data-square="d6"></div>
+<div class="sq light" data-square="e6"><span class="piece black">♝</span></div>
+<div class="sq dark" data-square="f6"></div>
+<div class="sq light" data-square="g6"></div>
+<div class="sq dark" data-square="h6"></div>
+<div class="sq dark" data-square="a5"><span class="piece black">♛</span><span class="coord coord-rank">5</span></div>
+<div class="sq light" data-square="b5"></div>
+<div class="sq dark" data-square="c5"></div>
+<div class="sq light" data-square="d5"><span class="piece black">♟</span></div>
+<div class="sq dark" data-square="e5"><span class="piece white">♟</span></div>
+<div class="sq light" data-square="f5"><span class="piece black">♟</span></div>
+<div class="sq dark" data-square="g5"></div>
+<div class="sq light" data-square="h5"></div>
+<div class="sq light" data-square="a4"><span class="coord coord-rank">4</span></div>
+<div class="sq dark" data-square="b4"></div>
+<div class="sq light" data-square="c4"></div>
+<div class="sq dark" data-square="d4"></div>
+<div class="sq light" data-square="e4"></div>
+<div class="sq dark" data-square="f4"><span class="piece white">♟</span></div>
+<div class="sq light" data-square="g4"></div>
+<div class="sq dark" data-square="h4"></div>
+<div class="sq dark" data-square="a3"><span class="piece black">♞</span><span class="coord coord-rank">3</span></div>
+<div class="sq light" data-square="b3"><span class="piece white">♟</span></div>
+<div class="sq dark" data-square="c3"><span class="piece white">♞</span></div>
+<div class="sq light" data-square="d3"></div>
+<div class="sq dark" data-square="e3"></div>
+<div class="sq light" data-square="f3"></div>
+<div class="sq dark" data-square="g3"><span class="piece white">♟</span></div>
+<div class="sq light" data-square="h3"></div>
+<div class="sq light" data-square="a2"><span class="piece white">♟</span><span class="coord coord-rank">2</span></div>
+<div class="sq dark" data-square="b2"></div>
+<div class="sq light" data-square="c2"><span class="piece white">♛</span></div>
+<div class="sq dark" data-square="d2"></div>
+<div class="sq light" data-square="e2"><span class="piece white">♟</span></div>
+<div class="sq dark" data-square="f2"><span class="piece white">♝</span></div>
+<div class="sq light" data-square="g2"><span class="piece white">♝</span></div>
+<div class="sq dark" data-square="h2"><span class="piece white">♟</span></div>
+<div class="sq dark" data-square="a1"><span class="piece white">♜</span><span class="coord coord-file">a</span><span class="coord coord-rank">1</span></div>
+<div class="sq light" data-square="b1"><span class="coord coord-file">b</span></div>
+<div class="sq dark" data-square="c1"><span class="coord coord-file">c</span></div>
+<div class="sq light" data-square="d1"><span class="piece white">♜</span><span class="coord coord-file">d</span></div>
+<div class="sq dark" data-square="e1"><span class="coord coord-file">e</span></div>
+<div class="sq light" data-square="f1"><span class="coord coord-file">f</span></div>
+<div class="sq dark" data-square="g1"><span class="piece white">♚</span><span class="coord coord-file">g</span></div>
+<div class="sq light" data-square="h1"><span class="coord coord-file">h</span></div>
+        </div>
+        <svg class="arrows" viewBox="0 0 560 560" aria-hidden="true">
+          <rect x="140.0" y="280.0" width="70.0" height="70.0" fill="#ffd866" opacity="0.34"/><rect x="0.0" y="350.0" width="70.0" height="70.0" fill="#ffd866" opacity="0.34"/>
+          <g opacity="0.94"><line x1="158.00" y1="455.00" x2="144.00" y2="455.00" stroke="#bf5af2" stroke-width="13" stroke-linecap="round"/><polygon points="122.00,455.00 144.00,440.50 144.00,469.50" fill="#bf5af2"/></g>
+          <g opacity="0.94"><line x1="187.02" y1="442.98" x2="217.42" y2="412.58" stroke="#3478f6" stroke-width="13" stroke-linecap="round"/><polygon points="232.98,397.02 227.68,422.83 207.17,402.32" fill="#3478f6"/></g>
+        </svg>
+      </div>
+      
+          <div class="player active">
+            <div class="player-who">
+              <span class="color-chip white" aria-hidden="true"></span>
+              <span class="player-name">Erigaisi Arjun</span>
+              <span class="player-meta">GM · 2757</span>
+            </div>
+            <div class="clock running">
+              <span class="clock-icon" aria-hidden="true">▮▮</span>
+              1:23:25
+            </div>
+          </div>
+      <div class="board-caption">
+        <div><strong>White to move</strong> · Move 17 · Classical 90+30</div>
+        <div class="moves">13. Qc2 Be6 14. Rfd1 Nc4 15. Bf2 Qa5 16. b3 Na3</div>
+      </div>
+    </section>
+
+    <aside class="brief" aria-label="Feature explanation">
+      <h1>Likely move arrow</h1>
+      <p class="lede">A second arrow on broadcast boards shows the move the player to move is most likely to play — from their rating, the clock at the start of the move, and the position.</p>
+
+      <div class="legend">
+        <div class="legend-row">
+          <svg class="swatch" viewBox="0 0 52 28" aria-hidden="true"><g opacity="0.95"><line x1="5.00" y1="14.00" x2="39.00" y2="14.00" stroke="#3478f6" stroke-width="8" stroke-linecap="round"/><polygon points="47.00,14.00 39.00,22.00 39.00,6.00" fill="#3478f6"/></g></svg>
+          <div>
+            <div class="row-title">Engine top move</div>
+            <div class="row-sub"><b>Qd3</b> · +0.51 · Stockfish 19</div>
+          </div>
+        </div>
+        <div class="legend-row">
+          <svg class="swatch" viewBox="0 0 52 28" aria-hidden="true"><g opacity="0.95"><line x1="5.00" y1="14.00" x2="39.00" y2="14.00" stroke="#bf5af2" stroke-width="8" stroke-linecap="round"/><polygon points="47.00,14.00 39.00,22.00 39.00,6.00" fill="#bf5af2"/></g></svg>
+          <div>
+            <div class="row-title">Likely human move</div>
+            <div class="row-sub"><b>Qb2</b> · 76% likely · Allie 2.3</div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Two different questions on one board: what is best, and what is this player likely to play?</p>
+
+      <hr class="rule">
+      <dl class="inputs">
+        <div><dt>White rating</dt><dd>2757</dd></div>
+        <div><dt>Black rating</dt><dd>2730</dd></div>
+        <div><dt>Clock at move start</dt><dd>1:23:25 <span class="frozen">frozen</span></dd></div>
+      </dl>
+
+      <hr class="rule">
+      <div class="agree">
+        <svg class="swatch" viewBox="0 0 52 28" aria-hidden="true"><g opacity="0.62"><line x1="5.00" y1="14.00" x2="38.00" y2="14.00" stroke="#bf5af2" stroke-width="12" stroke-linecap="round"/><polygon points="47.00,14.00 38.00,24.00 38.00,4.00" fill="#bf5af2"/></g><g opacity="0.96"><line x1="5.00" y1="14.00" x2="39.00" y2="14.00" stroke="#3478f6" stroke-width="5" stroke-linecap="round"/><polygon points="47.00,14.00 39.00,20.50 39.00,7.50" fill="#3478f6"/></g></svg>
+        <div>
+          <div class="row-title">When both arrows choose the same move</div>
+          <p class="note">Draw the likely-move arrow wider underneath, so the engine arrow stays visible.</p>
+        </div>
+      </div>
+
+      <hr class="rule">
+      <div class="evidence">
+        <div class="evidence-head">
+          <div class="evidence-title">Offline check on held-out broadcasts</div>
+          <div class="evidence-sub">Allie 2.3, pure policy</div>
+        </div>
+        <div class="stat-grid">
+          <div>
+            <div class="stat-num violet">62.6%</div>
+            <div class="stat-label">Allie 2.3 top-1 on 7,896 held-out positions</div>
+          </div>
+          <div>
+            <div class="stat-num blue">52.0%</div>
+            <div class="stat-label">Engine top move on the same positions</div>
+          </div>
+        </div>
+        <p class="fineprint">Against Stockfish 19 at 5,000,000 nodes (300-position check): <b>65.3% vs 55.7%</b>. Raw FIDE ratings; clocks from broadcast PGN; no current or future move information used.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footnote">
+    Example: Chennai Grand Masters 2026, Round 3 · Erigaisi Arjun–Niemann, Hans Moke (<a href="https://lichess.org/broadcast/chennai-grand-masters-2026/round-3/8AgNi6yz/UYNvSaIU">UYNvSaIU</a>, 17.Qb2 was played). Allie 2.3 gave Qb2 76%; Stockfish preferred Qd3. Colours and placement are proposals, not a final Lichess UI.
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "event": "Chennai Grand Masters 2026",
+  "round": "Round 3",
+  "time_control": "90+30",
+  "time_control_label": "Classical",
+  "white": {
+    "name": "Erigaisi Arjun",
+    "title": "GM",
+    "elo": 2757,
+    "clock_s": 5005.0
+  },
+  "black": {
+    "name": "Niemann, Hans Moke",
+    "title": "GM",
+    "elo": 2730,
+    "clock_s": 3578.0
+  },
+  "to_move": "white",
+  "move_number": 17,
+  "fen": "r4rk1/pp2b1pp/2p1b3/q2pPp2/5P2/nPN3P1/P1Q1PBBP/R2R2K1 w - - 1 17",
+  "last_move": {
+    "uci": "c4a3",
+    "san": "Na3"
+  },
+  "engine": {
+    "name": "Stockfish 19",
+    "uci": "c2d3",
+    "san": "Qd3",
+    "cp": 51
+  },
+  "allie": {
+    "name": "Allie 2.3",
+    "uci": "c2b2",
+    "san": "Qb2",
+    "prob": 0.76197961
+  },
+  "actual": {
+    "uci": "c2b2",
+    "san": "Qb2"
+  },
+  "move_list_tail": "13. Qc2 Be6 14. Rfd1 Nc4 15. Bf2 Qa5 16. b3 Na3",
+  "source_url": "https://lichess.org/broadcast/chennai-grand-masters-2026/round-3/8AgNi6yz/UYNvSaIU",
+  "moves": [
+    "1 Nf3 d5",
+    "2 c4 e6",
+    "3 g3 Nf6",
+    "4 Bg2 Be7",
+    "5 d4 O-O",
+    "6 Nc3 Nbd7",
+    "7 Ne5 c6",
+    "8 O-O Nxe5",
+    "9 dxe5 Nd7",
+    "10 cxd5 exd5",
+    "11 f4 f5",
+    "12 Be3 Nb6",
+    "13 Qc2 Be6",
+    "14 Rfd1 Nc4",
+    "15 Bf2 Qa5",
+    "16 b3 Na3",
+    "17 Qb2"
+  ]
+}
