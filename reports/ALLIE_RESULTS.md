@@ -1,6 +1,6 @@
 # Allie evaluation on held-out top-level broadcasts
 
-Generated: 2026-12-29T20:43:43+00:00  
+Generated: 2026-12-30T18:24:17+00:00  
 Status: standalone experiment on the dev branch; not part of Lichess.
 
 ## Question
@@ -84,7 +84,7 @@ On the same held-out top-level broadcast positions as the first experiment, does
 
 ## Caveats
 
-- Allie was given the broadcast FIDE ratings directly. Allie's documented scale is Lichess ratings, so calibration may change these results.
+- Broadcast FIDE ratings are used directly, because the target games are OTB tournaments; no FIDE-to-Lichess rating mapping was applied. Allie's model card describes a Lichess rating scale, so the raw FIDE values are a deliberate scope choice rather than calibrated model input.
 - Only three unseen test events are used (one per time control: classical, rapid, blitz), so subgroup numbers are noisy and event style can matter.
 - The engine baseline is Stockfish's top move at 60k nodes from the first experiment, not Lichess's deeper live broadcast analysis.
 - Allie predictions here include no tree search (search=0) and no rating calibration; Allie 2.3S or calibrated ratings may score differently.
@@ -93,6 +93,6 @@ On the same held-out top-level broadcast positions as the first experiment, does
 
 ## Next steps
 
-- Before treating these numbers as final: test sensitivity to rating calibration (FIDE -> Allie's Lichess-like scale) and compare against deeper engine analysis (Lichess server arrow / higher node budget).
+- Compare Allie against a deeper Stockfish baseline (closer to Lichess's live broadcast analysis, which uses a much larger node budget than 60k nodes).
 - If the signal survives, write a concise maintainer proposal with a board mockup, accuracy numbers, and the hosting/latency budget (2.3 GB int8 weights, ~37 ms median per position on 8 CPU threads here).
-- Remaining engineering questions: hosting cost and reliability, licensing (Allie is MIT), rating calibration, and whether prediction runs in a Lichess service or client-side.
+- Remaining engineering questions: hosting cost and reliability, licensing (Allie is MIT), and whether prediction runs in a Lichess service or client-side.

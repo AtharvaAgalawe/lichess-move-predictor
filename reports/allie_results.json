@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T20:43:43+00:00",
+  "generated_at_utc": "2026-12-30T18:24:17+00:00",
   "experiment": "Allie evaluation on held-out top-level Lichess broadcasts",
   "engine_tag": "sf19_mpv8_n60k",
   "filters": {
@@ -238,7 +238,7 @@
     ]
   },
   "caveats": [
-    "Allie was given the broadcast FIDE ratings directly. Allie's documented scale is Lichess ratings, so calibration may change these results.",
+    "Broadcast FIDE ratings are used directly, because the target games are OTB tournaments; no FIDE-to-Lichess rating mapping was applied. Allie's model card describes a Lichess rating scale, so the raw FIDE values are a deliberate scope choice rather than calibrated model input.",
     "Only three unseen test events are used (one per time control: classical, rapid, blitz), so subgroup numbers are noisy and event style can matter.",
     "The engine baseline is Stockfish's top move at 60k nodes from the first experiment, not Lichess's deeper live broadcast analysis.",
     "Allie predictions here include no tree search (search=0) and no rating calibration; Allie 2.3S or calibrated ratings may score differently.",

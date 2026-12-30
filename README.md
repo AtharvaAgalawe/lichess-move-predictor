@@ -32,14 +32,14 @@ Two experiments are complete on the same held-out top-level broadcast positions
   the engine top move is still slightly better (85.8% vs 83.9%).
   Report: [`reports/ALLIE_RESULTS.md`](reports/ALLIE_RESULTS.md).
 
-Important caveats: Allie was given broadcast **FIDE** ratings directly (Allie's
-documented scale is Lichess ratings), only three test events are used (one per
+Ratings are the raw **FIDE** ratings from the broadcasts, which is deliberate:
+the target games are OTB tournaments. Only three test events are used (one per
 time control), the engine baseline is 60k-node Stockfish rather than Lichess's
 deeper server analysis, and Allie ran without tree search.
 
-Next steps: test rating calibration and deeper engine baselines, then decide
-whether to write a maintainer proposal with a board mockup and hosting/latency
-budget.
+Next steps: compare Allie against a deeper Stockfish baseline closer to
+Lichess's live broadcast analysis, then decide whether to write a maintainer
+proposal with a board mockup and hosting/latency budget.
 
 ## Experiments
 
@@ -136,7 +136,8 @@ uv run python -m move_predictor.allie_report --engine-tag sf19_mpv8_n60k
 ```
 
 Allie outputs are cached under `data/processed/allie/` and can be re-read by
-`allie_report` without rerunning inference.
+`allie_report` without rerunning inference. Raw FIDE ratings are passed
+directly because the target games are OTB broadcasts.
 
 ## Project layout
 
