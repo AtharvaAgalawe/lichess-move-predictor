@@ -7,7 +7,7 @@ their rating and the time they had at the start of the move (frozen while they
 think).
 
 This project is **not part of Lichess**, is not wired into `lila`, and is not
-affiliated with Lichess. It is a standalone experiment on the `dev` branch.
+affiliated with Lichess. It is a standalone experiment.
 
 ## Status
 
