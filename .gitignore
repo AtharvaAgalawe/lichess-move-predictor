@@ -12,6 +12,9 @@ venv/
 htmlcov/
 .ipynb_checkpoints/
 
+# Local notes and outreach drafts (kept out of the repository)
+docs/
+
 # Local data, binaries, caches and generated artifacts
 data/raw/
 data/processed/

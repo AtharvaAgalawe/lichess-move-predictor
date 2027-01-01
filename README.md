@@ -45,16 +45,12 @@ time control), Allie ran without tree search, and the full 7,896-position engine
 baseline is 60k-node Stockfish (Experiment 3 checks a 5M-node baseline on a
 300-position sample).
 
-The maintainer proposal and board mockup are drafted:
+The board mockup is drafted:
 
-- [Maintainer proposal](docs/maintainer-proposal.md) (includes evidence, UX rules,
-  technical sketch and open questions)
 - [Board mockup PNG](mockups/broadcast-prediction-arrow.png) ·
   [self-contained HTML mockup](mockups/broadcast-prediction-arrow.html)
-- [Short post draft for Lichess forum / Discord](docs/maintainer-post.md)
 
-Next step: review and post the proposal for maintainer feedback before writing
-any `lila` pull request.
+Next step: gather maintainer feedback before writing any `lila` pull request.
 
 ## Experiments
 
@@ -216,9 +212,6 @@ mockups/
   example.json               Real held-out position used in the mockup
   generate_mockup.py         Regenerates the self-contained HTML mockup
   broadcast-prediction-arrow.html / .png
-docs/
-  maintainer-proposal.md     Full proposal for Lichess maintainers
-  maintainer-post.md         Short draft post for forum / Discord
 tests/                       Clock and model unit tests
 reports/RESULTS.md           Experiment 1 report
 reports/results.json         Experiment 1 metrics and breakdowns
