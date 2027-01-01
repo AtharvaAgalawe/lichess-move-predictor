@@ -242,5 +242,4 @@ evaluation.
 
 ## License
 
-No license has been chosen yet for this repository. Pick one before accepting
-external contributions or reusing the code elsewhere.
+This project is licensed under the [MIT License](LICENSE).
